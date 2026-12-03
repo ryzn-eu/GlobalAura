@@ -198,6 +198,19 @@
 .cbtn small{display:block;font-weight:500;font-size:.72rem;opacity:.9}
 .nt{margin-top:.9rem;font-size:.75rem;color:#9ca3af;text-align:center}
 
+.axw{max-width:80rem;margin:0 auto}
+.axh2{text-align:center;margin-bottom:1.2rem}
+.axh2 .axb{justify-content:center}
+.axh2 h2{font-size:clamp(1.8rem,4vw,3rem);font-weight:800;background:linear-gradient(90deg,#c4b5fd,#22d3ee);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.axh2 p{color:#9ca3af;margin-top:.3rem}
+.axs .map{margin:0;aspect-ratio:16/10;border-width:1.5px;box-shadow:inset 0 0 60px rgba(34,211,238,.14),0 0 50px rgba(34,211,238,.22),0 0 90px rgba(139,92,246,.18)}
+@media(min-width:768px){.axs .map{aspect-ratio:2/1}}
+.hud{min-width:0;padding:0;background:none;border:0;box-shadow:none;backdrop-filter:none;pointer-events:none}
+.hud .hd{font-size:1.4rem}
+.hud .hc{font-size:.8rem;color:#e5e7eb;text-shadow:0 0 8px #000,0 0 14px #22d3ee}
+.hud .hd{text-shadow:0 0 10px #000,0 0 16px rgba(252,211,77,.8)}
+.axg{grid-template-columns:1fr!important;max-width:44rem}
+
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&display=swap" rel="stylesheet">
 <style>
@@ -401,8 +414,8 @@ body.xm nav::after{content:"";position:absolute;left:0;right:0;bottom:-9px;heigh
     <div class="pre-wrap"><div id="preBanner" class="pre-banner" role="button" tabindex="0"><div class="pre-in"><div class="pre-ico">🎤</div><div class="flex-1 min-w-0"><div id="pbBadge" class="text-[10px] font-bold uppercase tracking-widest text-cyan-300"></div><h3 id="pbTitle" class="text-xl md:text-2xl font-extrabold mt-1"></h3><p id="pbDesc" class="text-sm text-gray-300 mt-1 leading-relaxed"></p></div><span id="pbCta" class="pre-cta"></span></div></div></div>
 
 
-    <section class="axs" id="launch"><div class="axg">
-        <button type="button" id="axCL" class="axc"><div class="axb"><i data-lucide="rocket" class="w-4 h-4"></i><span id="axlb"></span></div><h3 id="axlt"></h3><p id="axld"></p><span class="axbtn"><i data-lucide="globe" class="w-4 h-4"></i><span id="axlc"></span></span></button>
+    <section class="axs" id="launch"><div id="axLS"></div></section>
+    <section class="axs" style="padding-top:1rem"><div class="axg">
         <button type="button" id="axCD" class="axc dm"><div class="axb"><i data-lucide="crown" class="w-4 h-4"></i><span id="axdb"></span></div><h3 id="axdt"></h3><p id="axdd"></p><span class="axbtn"><i data-lucide="gamepad-2" class="w-4 h-4"></i><span id="axdc"></span></span></button>
     </div></section>
     <section class="py-10 px-4 md:px-6 relative z-10"><div class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
@@ -1349,27 +1362,27 @@ x.beginPath();for(let la=83;la>-58;la-=st)for(let lo=-180;lo<180;lo+=st){if(poly
 x.fillStyle='rgba(103,232,249,.85)';x.fill();LAND=c.toDataURL('image/png');return LAND}
 function modal(id,html){let m=$(id);if(!m){m=document.createElement('div');m.id=id;m.className='axm';m.addEventListener('click',e=>{if(e.target===m)close(id)});document.body.appendChild(m)}m.innerHTML=`<div class="axp"><button class="axx" aria-label="close"><i data-lucide="x" class="w-4 h-4"></i></button>${html}</div>`;m.querySelector('.axx').onclick=()=>close(id);return m}
 function open(id){const m=$(id);if(!m)return;m.classList.add('on');document.body.style.overflow='hidden'}
-function close(id){const m=$(id);if(m)m.classList.remove('on');document.body.style.overflow='';RUN++}
+function close(id){const m=$(id);if(m)m.classList.remove('on');document.body.style.overflow=''}
 let RUN=0;
 function buildL(){
 const cards=[0,1,2,3].map(p=>{const gs=G.filter(g=>g.ph===p),n=gs.reduce((a,g)=>a+g.c.length,0);
 return `<div class="phc" data-p="${p}"><div class="dt">${fd(gs[0].d)}</div><div class="lb">${t('p'+p)}</div><div class="nn">${n} ${t('ctr')}</div><details><summary>${t('sl')}</summary><div class="chs">${gs.map(g=>(g.k&&gs.length>1?`<b>${t(g.k)}</b>`:'')+g.c.map(c=>`<span class="ch"><img loading="lazy" src="${flag(c.c)}" alt="">${nm(c.c)}</span>`).join('')).join('')}</div></details></div>`}).join('');
-const m=modal('axL',`<div class="axh"><div class="axb" style="display:flex;gap:.4rem;font-size:.65rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#67e8f9"><i data-lucide="radio-tower" class="w-4 h-4"></i>${t('lb')}</div><h3>${t('mt')}</h3><p>${t('ms')}</p></div>
-<div class="map" id="axMap"><div class="stg" id="axStg"><img class="land" src="${land()}" alt=""></div><div class="scan"></div><div class="cnt" id="axCnt">0 / ${ALL}</div><div class="hud" id="axHud"></div></div>
-<div class="phg">${cards}</div><div class="axf"><button class="axr" id="axRp"><i data-lucide="rotate-ccw" class="w-4 h-4"></i>${t('rp')}</button></div>`);
-m.querySelector('#axRp').onclick=run;icons()}
-function cam(c){const mp=$('axMap'),s=$('axStg');if(!mp||!s)return;const cw=mp.clientWidth,ch=mp.clientHeight,SW=cw,SH=cw/AR;s.style.width=SW+'px';s.style.height=SH+'px';
+const m=$('axLS');m.innerHTML=`<div class="axw"><div class="axh2"><div class="axb"><i data-lucide="radio-tower" class="w-4 h-4"></i>${t('lb')}</div><h2>${t('mt')}</h2><p>${t('ms')}</p></div>
+<div class="map" id="axMap"><div class="stg" id="axStg"><img class="land" src="${land()}" alt=""></div><div class="scan"></div><div class="hud" id="axHud"></div></div>
+<div class="phg">${cards}</div><div class="axf"><button class="axr" id="axRp"><i data-lucide="rotate-ccw" class="w-4 h-4"></i>${t('rp')}</button></div></div>`;
+m.querySelector('#axRp').onclick=run;icons();const s=$('axStg');s.style.transition='none';cam([0,12.5,1,1]);void s.offsetWidth;s.style.transition=''}
+let LC=[0,12.5,1,1];function cam(c){LC=c;const mp=$('axMap'),s=$('axStg');if(!mp||!s)return;const cw=mp.clientWidth,ch=mp.clientHeight,SW=cw,SH=cw/AR;s.style.width=SW+'px';s.style.height=SH+'px';
 const px=(c[0]+180)/360*SW,py=(85-c[1])/145*SH;s.style.transform=`translate(${cw/2-px*c[2]}px,${ch/2-py*c[2]}px) scale(${c[2]})`;s.style.setProperty('--k',(c[3]/c[2]).toFixed(3))}
 const sl=ms=>new Promise(r=>setTimeout(r,ms));
 async function run(){const id=++RUN,s=$('axStg');if(!s)return;s.querySelectorAll('.mk').forEach(e=>e.remove());
-const cards=[...document.querySelectorAll('#axL .phc')];cards.forEach(c=>c.className='phc');$('axHud').innerHTML='';
+const cards=[...document.querySelectorAll('#axLS .phc')];cards.forEach(c=>c.className='phc');$('axHud').innerHTML='';
 s.style.transition='none';cam([0,12.5,1.15,1]);void s.offsetWidth;s.style.transition='';
 let n=0;await sl(500);
 for(const g of G){if(RUN!==id)return;cards.forEach((c,i)=>{c.classList.toggle('on',i===g.ph);c.classList.toggle('dn',i<g.ph)});cam(g.cam);await sl(1500);
 for(const c of g.c){if(RUN!==id)return;const x=(c.lo+180)/360*100,y=(85-c.la)/145*100;const e=document.createElement('div');e.className='mk';e.style.cssText=`left:${x}%;top:${y}%`;e.innerHTML=`<div class="mi"><div class="mf" style="background-image:url(${flag(c.c)})"></div></div>`;s.appendChild(e);
-$('axCnt').textContent=(++n)+' / '+ALL;$('axHud').innerHTML=`<div class="hd">${fd(g.d)}</div><div class="hc"><span>${nm(c.c)}</span><img src="${flag(c.c)}" alt=""></div><div class="hp">${t('la')} · ${t('p'+g.ph).split('·')[0]}</div>`;await sl(g.sp)}
+$('axHud').innerHTML=`<div class="hd">${fd(g.d)}</div><div class="hc">${nm(c.c)}</div>`;await sl(g.sp)}
 await sl(600)}
-if(RUN!==id)return;cards.forEach(c=>{c.classList.remove('on');c.classList.add('dn')});cam(FIN);$('axHud').innerHTML=`<div class="hd">🌍 ${ALL}</div><div class="hc"><span>${t('fin')}</span></div>`}
+if(RUN!==id)return;cards.forEach(c=>{c.classList.remove('on');c.classList.add('dn')});cam(FIN);$('axHud').innerHTML=`<div class="hd">${fd([2027,0,12])}</div><div class="hc">${t('fin')}</div>`}
 function buildD(){
 const tl=[['castle','t1'],['audio-waveform','t2'],['mic-vocal','t3'],['swords','t4']].map(a=>`<div class="tl"><i data-lucide="${a[0]}"></i>${t(a[1])}</div>`).join('');
 const stp=[['s1'],['s2'],['s3']].map((a,i)=>`<div class="st"><span>${i+1}</span><div><b>${t(a[0])}</b><small>${t(a[0]+'d')}</small></div></div>`).join('');
@@ -1381,15 +1394,17 @@ const m=modal('axD',`<div class="dh"><svg viewBox="0 0 800 200" preserveAspectRa
 <div class="cb"><a class="cbtn wa" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(t('wm'))}"><i data-lucide="message-circle" class="w-6 h-6"></i><span>${t('wa')}<small dir="ltr">+39 030 540 9202</small></span></a>
 <a class="cbtn em" href="mailto:${MAIL}?subject=${encodeURIComponent(SUBJ)}"><i data-lucide="mail" class="w-6 h-6"></i><span>${t('em')}<small>${MAIL}</small></span></a></div><p class="nt">${t('nt')}</p></div>`);icons()}
 function cardsRender(){const set=(i,v)=>{const e=$(i);if(e)e.textContent=v};
-set('axlb',t('lb'));set('axlt',t('lt'));set('axld',t('ld'));set('axlc',t('lc'));set('axdb',t('db'));set('axdt',t('dt'));set('axdd',t('dd'));set('axdc',t('dc'))}
-function openL(){buildL();open('axL');requestAnimationFrame(()=>setTimeout(run,350))}
+set('axdb',t('db'));set('axdt',t('dt'));set('axdd',t('dd'));set('axdc',t('dc'))}
 function openD(){buildD();open('axD')}
-function lm(){return ['axL','axD'].find(i=>$(i)&&$(i).classList.contains('on'))}
-function refresh(){cardsRender();const o=lm();if(o==='axL'){buildL();setTimeout(run,300)}else if(o==='axD')buildD()}
-window.AX={openL,openD};
+function lm(){return ['axD'].find(i=>$(i)&&$(i).classList.contains('on'))}
+let started=false;
+function refresh(){cardsRender();buildL();if(started)setTimeout(run,200);if(lm())buildD()}
+window.AX={openD};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const o=lm();if(o)close(o)}});
 const sl0=window.setLang;window.setLang=function(c){sl0.apply(this,arguments);refresh()};
-$('axCL').onclick=openL;$('axCD').onclick=openD;cardsRender();icons();
+$('axCD').onclick=openD;cardsRender();buildL();
+const io=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!started){started=true;io.disconnect();run()}},{threshold:.3});io.observe($('axMap'));
+window.addEventListener('resize',()=>{const s=$('axStg');if(s){s.style.transition='none';cam(LC);void s.offsetWidth;s.style.transition=''}});
 })();
 
 </script>
