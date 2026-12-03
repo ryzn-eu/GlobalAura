@@ -97,7 +97,108 @@
         #tc-banner {
             transition: opacity 0.5s ease, visibility 0.5s ease;
         }
-    </style>
+    /* ===== AURA+ LAUNCH / DOMINION / LOGO ===== */
+.aura-brand{display:inline-flex;align-items:center;gap:.55rem;text-decoration:none}
+.aura-mark{width:2.4rem;height:2.4rem;flex:none;filter:drop-shadow(0 0 10px rgba(139,92,246,.7))}
+.aura-mark .rg{transform-origin:24px 24px;animation:amSpin 14s linear infinite}
+.aura-mark .rg2{transform-origin:24px 24px;animation:amSpin 22s linear infinite reverse}
+.aura-mark .pl{transform-origin:24px 24px;animation:amPulse 2.6s ease-in-out infinite}
+@keyframes amSpin{to{transform:rotate(360deg)}}
+@keyframes amPulse{0%,100%{opacity:.5;transform:scale(.92)}50%{opacity:1;transform:scale(1.06)}}
+.aura-brand:hover .aura-mark{filter:drop-shadow(0 0 16px rgba(6,182,212,.9))}
+.axs{position:relative;z-index:20;padding:3rem 1rem 1rem}
+.axg{max-width:72rem;margin:0 auto;display:grid;gap:1.25rem;grid-template-columns:1fr}
+@media(min-width:768px){.axg{grid-template-columns:1fr 1fr}}
+.axc{position:relative;overflow:hidden;border-radius:1.5rem;padding:1.6rem;cursor:pointer;text-align:start;color:#fff;border:1px solid rgba(255,255,255,.1);background:linear-gradient(135deg,rgba(139,92,246,.18),rgba(6,182,212,.08) 60%,rgba(5,5,5,.6));transition:transform .35s,box-shadow .35s}
+.axc:hover{transform:translateY(-4px);box-shadow:0 0 40px rgba(139,92,246,.35)}
+.axc::before{content:"";position:absolute;inset:-60%;background:conic-gradient(from 0deg,transparent 0 70%,rgba(6,182,212,.55) 85%,transparent);animation:amSpin 7s linear infinite;z-index:0}
+.axc::after{content:"";position:absolute;inset:1.5px;border-radius:calc(1.5rem - 1.5px);background:#0a0a14;z-index:0}
+.axc>*{position:relative;z-index:1}
+.axc.dm::before{background:conic-gradient(from 0deg,transparent 0 70%,rgba(212,175,55,.65) 85%,transparent)}
+.axb{display:inline-flex;gap:.4rem;align-items:center;font-size:.65rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#67e8f9;margin-bottom:.7rem}
+.axc.dm .axb{color:#fcd34d}
+.axc h3{font-size:1.6rem;font-weight:800;margin-bottom:.4rem}
+.axc p{font-size:.9rem;color:#9ca3af;line-height:1.55;margin-bottom:1.1rem}
+.axbtn{display:inline-flex;align-items:center;gap:.5rem;padding:.65rem 1.2rem;border-radius:999px;font-weight:700;font-size:.85rem;background:linear-gradient(120deg,#8b5cf6,#06b6d4);color:#fff}
+.axc.dm .axbtn{background:linear-gradient(120deg,#d4af37,#f59e0b);color:#111}
+.axm{position:fixed;inset:0;z-index:160;display:none;align-items:flex-start;justify-content:center;padding:1rem;background:rgba(0,0,0,.8);backdrop-filter:blur(10px);overflow-y:auto}
+.axm.on{display:flex;animation:axFade .35s}
+@keyframes axFade{from{opacity:0}}
+.axp{position:relative;width:100%;max-width:62rem;margin:auto;border-radius:1.5rem;background:#070711;border:1px solid rgba(139,92,246,.4);box-shadow:0 0 60px rgba(139,92,246,.3);overflow:hidden;animation:axPop .5s cubic-bezier(.2,1.1,.3,1)}
+@keyframes axPop{from{opacity:0;transform:translateY(30px) scale(.94)}}
+.axx{position:absolute;top:.8rem;inset-inline-end:.8rem;z-index:30;width:2.3rem;height:2.3rem;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.2);color:#fff}
+.axx:hover{background:rgba(239,68,68,.6)}
+.axh{padding:1.6rem 1.4rem 1rem;padding-inline-end:4rem}
+.axh h3{font-size:1.7rem;font-weight:800;background:linear-gradient(90deg,#c4b5fd,#22d3ee);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.axh p{color:#9ca3af;font-size:.9rem;margin-top:.2rem}
+.map{position:relative;margin:0 1rem;aspect-ratio:16/10;overflow:hidden;border-radius:1rem;background:radial-gradient(80% 90% at 50% 40%,#0b1030,#03030a);border:1px solid rgba(34,211,238,.35);box-shadow:inset 0 0 50px rgba(34,211,238,.12),0 0 24px rgba(34,211,238,.15);direction:ltr}
+@media(min-width:768px){.map{aspect-ratio:2/1}}
+.stg{position:absolute;left:0;top:0;transform-origin:0 0;transition:transform 1.6s cubic-bezier(.65,0,.35,1);will-change:transform}
+.stg .land{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
+.mk{position:absolute;width:0;height:0}
+.mi{position:absolute;left:0;top:0;transform:scale(var(--k,1));transition:transform 1.6s cubic-bezier(.65,0,.35,1)}
+.mf{position:absolute;left:calc(var(--fs)/-2);top:calc(var(--fs)/-2);width:var(--fs);height:var(--fs);border-radius:50%;border:1.5px solid #22d3ee;box-shadow:0 0 10px #22d3ee,0 0 22px rgba(139,92,246,.8);background:#050816 center/cover no-repeat;animation:mkPop .7s cubic-bezier(.34,1.8,.64,1) both}
+.mf::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid #22d3ee;animation:mkPing 1.3s ease-out 1 both}
+@keyframes mkPop{from{transform:scale(0);opacity:0}}
+@keyframes mkPing{from{transform:scale(1);opacity:.9}to{transform:scale(3.4);opacity:0}}
+.map{--fs:15px}@media(min-width:768px){.map{--fs:20px}}
+.scan{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 0,rgba(34,211,238,.1) 50%,transparent 100%) 0 0/100% 18%;animation:scn 4.5s linear infinite;mix-blend-mode:screen}
+@keyframes scn{from{background-position:0 -20%}to{background-position:0 120%}}
+.cnt{position:absolute;top:.6rem;left:.7rem;font:700 .72rem ui-monospace,monospace;color:#22d3ee;text-shadow:0 0 8px #22d3ee;background:rgba(0,0,0,.5);padding:.3rem .6rem;border-radius:.5rem;border:1px solid rgba(34,211,238,.4)}
+.hud{position:absolute;right:.6rem;bottom:.6rem;min-width:9.5rem;padding:.6rem .8rem;border-radius:.9rem;background:rgba(5,8,22,.78);backdrop-filter:blur(8px);border:1px solid rgba(139,92,246,.6);box-shadow:0 0 20px rgba(139,92,246,.4);text-align:right}
+.hud .hd{font:800 1.15rem ui-monospace,monospace;color:#fcd34d;text-shadow:0 0 10px rgba(252,211,77,.6);animation:hdIn .5s}
+@keyframes hdIn{from{opacity:0;transform:translateY(8px)}}
+.hud .hc{display:flex;align-items:center;justify-content:flex-end;gap:.45rem;font-weight:700;font-size:.85rem;margin-top:.2rem;animation:hdIn .35s}
+.hud .hc img{width:1.4rem;height:1rem;object-fit:cover;border-radius:2px;box-shadow:0 0 8px #22d3ee}
+.hud .hp{font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:#67e8f9;margin-top:.15rem}
+.phg{display:grid;gap:.8rem;padding:1rem;grid-template-columns:1fr}
+@media(min-width:768px){.phg{grid-template-columns:repeat(4,1fr)}}
+.phc{border-radius:1rem;padding:.9rem;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);opacity:.45;transition:.5s}
+.phc.on{opacity:1;border-color:#22d3ee;box-shadow:0 0 22px rgba(34,211,238,.35);background:rgba(34,211,238,.07)}
+.phc.dn{opacity:.9;border-color:rgba(139,92,246,.5)}
+.phc .dt{font:800 1.05rem ui-monospace,monospace;color:#fcd34d}
+.phc .lb{font-weight:700;font-size:.85rem;margin:.25rem 0}
+.phc .nn{font-size:.7rem;color:#67e8f9}
+.phc details{margin-top:.5rem}
+.phc summary{cursor:pointer;font-size:.72rem;color:#c4b5fd;font-weight:700}
+.chs{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.4rem;max-height:11rem;overflow:auto}
+.chs b{width:100%;font-size:.62rem;text-transform:uppercase;letter-spacing:.1em;color:#9ca3af;margin-top:.3rem}
+.ch{display:inline-flex;align-items:center;gap:.3rem;font-size:.68rem;padding:.15rem .45rem;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+.ch img{width:.9rem;height:.65rem;object-fit:cover;border-radius:1px}
+.axf{display:flex;justify-content:center;padding:0 1rem 1.2rem}
+.axr{display:inline-flex;gap:.5rem;align-items:center;padding:.55rem 1.1rem;border-radius:999px;border:1px solid rgba(139,92,246,.6);color:#c4b5fd;font-weight:700;font-size:.8rem}
+.axr:hover{background:rgba(139,92,246,.2)}
+.dh{position:relative;height:12rem;overflow:hidden;background:radial-gradient(70% 120% at 50% 100%,rgba(212,175,55,.35),transparent),linear-gradient(135deg,#1a0b3d,#0b1a3a 55%,#2a1205)}
+.dh svg{position:absolute;inset:0;width:100%;height:100%}
+.dh .em{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:6.5rem;height:6.5rem;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.45);border:2px solid #d4af37;box-shadow:0 0 40px rgba(212,175,55,.7),inset 0 0 20px rgba(212,175,55,.3);animation:amPulse 3s ease-in-out infinite;color:#fcd34d}
+.dh .em svg{position:static;width:3.4rem;height:3.4rem}
+.fn{position:absolute;color:#fcd34d;opacity:.7;animation:fnF 6s ease-in infinite}
+@keyframes fnF{from{transform:translateY(8rem) rotate(0);opacity:0}20%{opacity:.8}to{transform:translateY(-9rem) rotate(40deg);opacity:0}}
+.db{padding:1.4rem}
+.dd{display:inline-flex;align-items:center;gap:.5rem;padding:.4rem .9rem;border-radius:999px;font-weight:800;font-size:.8rem;color:#fcd34d;background:rgba(212,175,55,.12);border:1px solid rgba(212,175,55,.5)}
+.db h3{font-size:2.1rem;font-weight:900;margin:.7rem 0 .4rem;background:linear-gradient(90deg,#fcd34d,#f59e0b,#c4b5fd);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.db .ld{color:#d1d5db;line-height:1.65}
+.db h4{margin:1.5rem 0 .7rem;font-size:.75rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:#67e8f9}
+.tg{display:grid;gap:.7rem;grid-template-columns:1fr 1fr}
+@media(min-width:768px){.tg{grid-template-columns:repeat(4,1fr)}}
+.tl{border-radius:1rem;padding:1rem;text-align:center;font-weight:700;font-size:.85rem;background:linear-gradient(160deg,rgba(139,92,246,.18),rgba(6,182,212,.06));border:1px solid rgba(139,92,246,.35);transition:.3s}
+.tl:hover{transform:translateY(-3px);box-shadow:0 0 20px rgba(139,92,246,.4)}
+.tl i,.tl svg{width:1.8rem;height:1.8rem;margin:0 auto .5rem;display:block;color:#c4b5fd}
+.sg{display:grid;gap:.7rem}
+@media(min-width:768px){.sg{grid-template-columns:repeat(3,1fr)}}
+.st{display:flex;gap:.8rem;align-items:flex-start;padding:.9rem;border-radius:1rem;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09)}
+.st span{flex:none;width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center;font-weight:900;background:linear-gradient(135deg,#8b5cf6,#06b6d4)}
+.st b{display:block;font-size:.9rem}.st small{color:#9ca3af;font-size:.78rem}
+.cb{display:grid;gap:.8rem;margin-top:.4rem}
+@media(min-width:640px){.cb{grid-template-columns:1fr 1fr}}
+.cbtn{display:flex;align-items:center;justify-content:center;gap:.7rem;padding:1rem;border-radius:1rem;font-weight:800;color:#fff;text-decoration:none;transition:.3s}
+.cbtn:hover{transform:translateY(-3px)}
+.cbtn.wa{background:linear-gradient(120deg,#16a34a,#22c55e);box-shadow:0 0 24px rgba(34,197,94,.4)}
+.cbtn.em{background:linear-gradient(120deg,#8b5cf6,#06b6d4);box-shadow:0 0 24px rgba(139,92,246,.45)}
+.cbtn small{display:block;font-weight:500;font-size:.72rem;opacity:.9}
+.nt{margin-top:.9rem;font-size:.75rem;color:#9ca3af;text-align:center}
+
+</style>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&display=swap" rel="stylesheet">
 <style>
 .aura-logo{font-family:'Nunito','Varela Round',ui-rounded,system-ui,sans-serif;font-weight:900;letter-spacing:-.03em;line-height:1;display:inline-flex;align-items:flex-start;background:linear-gradient(135deg,#c4b5fd,#8b5cf6 45%,#06b6d4);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 14px rgba(139,92,246,.45))}
@@ -190,7 +291,7 @@ body.xm nav::after{content:"";position:absolute;left:0;right:0;bottom:-9px;heigh
     <nav class="fixed w-full z-50 glass-panel border-x-0 border-t-0 !rounded-none bg-[#050505]/90">
         <div class="max-w-7xl mx-auto px-4 md:px-6 h-20 flex items-center justify-between">
             <div class="flex items-center gap-3">
-                <a href="#" class="aura-logo text-3xl md:text-4xl">Aura<sup>™</sup></a>
+                <a href="#" class="aura-brand" aria-label="Aura"><svg class="aura-mark" viewBox="0 0 48 48" fill="none"><defs><linearGradient id="amg" x1="4" y1="4" x2="44" y2="44"><stop stop-color="#c4b5fd"/><stop offset=".5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs><circle class="pl" cx="24" cy="24" r="21" fill="url(#amg)" opacity=".16"/><circle class="rg" cx="24" cy="24" r="21" stroke="url(#amg)" stroke-width="1.6" stroke-dasharray="26 10 4 10"/><circle class="rg2" cx="24" cy="24" r="16.5" stroke="#d4af37" stroke-width="1" stroke-dasharray="3 7" opacity=".8"/><path d="M13 35 24 11l11 24" stroke="url(#amg)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.5 27.5c2.2-2.6 4.2 2.6 6.5 0s4.3 2.6 6.5 0" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="35.5" cy="12" r="2.4" fill="#d4af37"/></svg><span class="aura-logo text-3xl md:text-4xl">Aura<sup>™</sup></span></a>
                 <span class="text-lg md:text-xl font-bold tracking-wide"> <span class="hidden sm:inline-block text-gray-500 font-light text-sm">Artists & Labels</span></span>
             </div>
             
@@ -299,7 +400,12 @@ body.xm nav::after{content:"";position:absolute;left:0;right:0;bottom:-9px;heigh
 
     <div class="pre-wrap"><div id="preBanner" class="pre-banner" role="button" tabindex="0"><div class="pre-in"><div class="pre-ico">🎤</div><div class="flex-1 min-w-0"><div id="pbBadge" class="text-[10px] font-bold uppercase tracking-widest text-cyan-300"></div><h3 id="pbTitle" class="text-xl md:text-2xl font-extrabold mt-1"></h3><p id="pbDesc" class="text-sm text-gray-300 mt-1 leading-relaxed"></p></div><span id="pbCta" class="pre-cta"></span></div></div></div>
 
-<section class="py-10 px-4 md:px-6 relative z-10"><div class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+
+    <section class="axs" id="launch"><div class="axg">
+        <button type="button" id="axCL" class="axc"><div class="axb"><i data-lucide="rocket" class="w-4 h-4"></i><span id="axlb"></span></div><h3 id="axlt"></h3><p id="axld"></p><span class="axbtn"><i data-lucide="globe" class="w-4 h-4"></i><span id="axlc"></span></span></button>
+        <button type="button" id="axCD" class="axc dm"><div class="axb"><i data-lucide="crown" class="w-4 h-4"></i><span id="axdb"></span></div><h3 id="axdt"></h3><p id="axdd"></p><span class="axbtn"><i data-lucide="gamepad-2" class="w-4 h-4"></i><span id="axdc"></span></span></button>
+    </div></section>
+    <section class="py-10 px-4 md:px-6 relative z-10"><div class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
         <div class="glass-panel rounded-2xl p-5"><p class="text-4xl md:text-5xl font-extrabold gold"><span data-count="10">0</span>%</p><p class="text-xs text-gray-400 mt-2 uppercase tracking-wider" data-i18n="st1">Fixed retention</p></div>
         <div class="glass-panel rounded-2xl p-5"><p class="text-4xl md:text-5xl font-extrabold text-gradient"><span data-count="90">0</span>%</p><p class="text-xs text-gray-400 mt-2 uppercase tracking-wider" data-i18n="st2">To the artist</p></div>
         <div class="glass-panel rounded-2xl p-5"><p class="text-4xl md:text-5xl font-extrabold text-gradient"><span data-count="0">0</span>€</p><p class="text-xs text-gray-400 mt-2 uppercase tracking-wider" data-i18n="st3">Hidden fees</p></div>
@@ -1127,6 +1233,165 @@ rc();ui();if(window.lucide)lucide.createIcons();
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);e.target.classList.add('fxin');setTimeout(()=>e.target.classList.remove('fx','fxin'),800)}}),{threshold:.08,rootMargin:'0px 0px -4% 0px'});els.forEach(e=>io.observe(e));
   setTimeout(()=>els.forEach(e=>e.classList.add('fxin')),4000);}
 })();
+</script>
+<script>
+(function(){
+const T={
+en:{lb:"Aura+ Worldwide Launch",lt:"The Aura+ launch roadmap",ld:"From the live festival at Maniva Skypark to every country on Earth: watch the world light up, one flag at a time.",lc:"Open roadmap",
+db:"Call for artists",dt:"Dominion Soundtrack",dd:"We're looking for artists and works for the video game Dominion, out 25 August 2027.",dc:"Discover more",
+mt:"Aura+ Launch Roadmap",ms:"The whole world lights up, one country at a time",rp:"Replay",sl:"Show all countries",ctr:"countries",la:"Launch",
+p0:"Launch Festival · LIVE from Maniva Skypark",p1:"Rest of Europe",p2:"Asia, South America & the rest of the world",p3:"Africa & Middle East",
+as:"Asia",sa:"South America",na:"North & Central America",oc:"Oceania",af:"Africa",me:"Middle East",eu:"Europe",fin:"The whole world is lit up!",
+rel:"Release",dl:"We are looking for artists and works to integrate as the soundtrack of the video game Dominion, out on 25 August 2027.",
+dw:"Sounds we're looking for",t1:"Epic & Orchestral",t2:"Electronic & Synthwave",t3:"Vocal & Ambient",t4:"Battle & Boss themes",
+dh:"How it works",s1:"Prepare your tracks",s1d:"Original works, ready to share.",s2:"Get in touch",s2d:"Write us by email or WhatsApp.",s3:"We listen",s3d:"Our team reviews every submission.",
+dk:"Contacts",wa:"Chat on WhatsApp",em:"Send an email",nt:"The email subject is already filled in: PreOut Aura For Dominion Game",wm:"Hello! I'd like to submit my music for the Dominion soundtrack."},
+it:{lb:"Lancio mondiale Aura+",lt:"La scaletta di lancio di Aura+",ld:"Dal festival live al Maniva Skypark a ogni nazione del pianeta: guarda il mondo accendersi, una bandiera alla volta.",lc:"Apri la scaletta",
+db:"Cerchiamo artisti",dt:"Soundtrack di Dominion",dd:"Cerchiamo artisti e opere per il videogioco Dominion, in uscita il 25 agosto 2027.",dc:"Scopri di più",
+mt:"Scaletta di lancio Aura+",ms:"Il mondo intero si accende, una nazione alla volta",rp:"Rivedi",sl:"Mostra tutte le nazioni",ctr:"nazioni",la:"Lancio",
+p0:"Festival di lancio · LIVE dal Maniva Skypark",p1:"Resto d'Europa",p2:"Asia, Sud America e resto del mondo",p3:"Africa e Medio Oriente",
+as:"Asia",sa:"Sud America",na:"Nord e Centro America",oc:"Oceania",af:"Africa",me:"Medio Oriente",eu:"Europa",fin:"Tutto il mondo è acceso!",
+rel:"Uscita",dl:"Siamo alla ricerca di artisti e opere da integrare come soundtrack del videogioco Dominion, in uscita il 25 agosto 2027.",
+dw:"Sonorità che cerchiamo",t1:"Epico e Orchestrale",t2:"Elettronica e Synthwave",t3:"Vocal e Ambient",t4:"Temi di battaglia e boss",
+dh:"Come funziona",s1:"Prepara i tuoi brani",s1d:"Opere originali, pronte da condividere.",s2:"Contattaci",s2d:"Scrivici via email o WhatsApp.",s3:"Ascoltiamo",s3d:"Il nostro team valuta ogni proposta.",
+dk:"Contatti",wa:"Scrivici su WhatsApp",em:"Invia un'email",nt:"L'oggetto dell'email è già compilato: PreOut Aura For Dominion Game",wm:"Ciao! Vorrei proporre la mia musica per la soundtrack di Dominion."},
+es:{lb:"Lanzamiento mundial de Aura+",lt:"El calendario de lanzamiento de Aura+",ld:"Del festival en directo en Maniva Skypark a cada país del planeta: mira cómo el mundo se ilumina, bandera a bandera.",lc:"Abrir calendario",
+db:"Buscamos artistas",dt:"Banda sonora de Dominion",dd:"Buscamos artistas y obras para el videojuego Dominion, que sale el 25 de agosto de 2027.",dc:"Descubre más",
+mt:"Calendario de lanzamiento de Aura+",ms:"El mundo entero se ilumina, país a país",rp:"Repetir",sl:"Mostrar todos los países",ctr:"países",la:"Lanzamiento",
+p0:"Festival de lanzamiento · EN DIRECTO desde Maniva Skypark",p1:"Resto de Europa",p2:"Asia, Sudamérica y el resto del mundo",p3:"África y Oriente Medio",
+as:"Asia",sa:"Sudamérica",na:"Norte y Centroamérica",oc:"Oceanía",af:"África",me:"Oriente Medio",eu:"Europa",fin:"¡Todo el mundo está iluminado!",
+rel:"Estreno",dl:"Buscamos artistas y obras para integrar como banda sonora del videojuego Dominion, que sale el 25 de agosto de 2027.",
+dw:"Sonidos que buscamos",t1:"Épico y Orquestal",t2:"Electrónica y Synthwave",t3:"Vocal y Ambient",t4:"Temas de batalla y jefes",
+dh:"Cómo funciona",s1:"Prepara tus temas",s1d:"Obras originales, listas para compartir.",s2:"Contáctanos",s2d:"Escríbenos por email o WhatsApp.",s3:"Escuchamos",s3d:"Nuestro equipo revisa cada propuesta.",
+dk:"Contactos",wa:"Escríbenos por WhatsApp",em:"Enviar un email",nt:"El asunto del email ya está rellenado: PreOut Aura For Dominion Game",wm:"¡Hola! Me gustaría proponer mi música para la banda sonora de Dominion."},
+de:{lb:"Weltweiter Aura+ Launch",lt:"Der Aura+ Launch-Fahrplan",ld:"Vom Live-Festival im Maniva Skypark bis in jedes Land der Erde: Sieh zu, wie die Welt leuchtet, Flagge für Flagge.",lc:"Fahrplan öffnen",
+db:"Künstler gesucht",dt:"Dominion Soundtrack",dd:"Wir suchen Künstler und Werke für das Videospiel Dominion, erscheint am 25. August 2027.",dc:"Mehr erfahren",
+mt:"Aura+ Launch-Fahrplan",ms:"Die ganze Welt leuchtet auf, Land für Land",rp:"Wiederholen",sl:"Alle Länder anzeigen",ctr:"Länder",la:"Launch",
+p0:"Launch-Festival · LIVE vom Maniva Skypark",p1:"Restliches Europa",p2:"Asien, Südamerika & der Rest der Welt",p3:"Afrika & Naher Osten",
+as:"Asien",sa:"Südamerika",na:"Nord- & Mittelamerika",oc:"Ozeanien",af:"Afrika",me:"Naher Osten",eu:"Europa",fin:"Die ganze Welt leuchtet!",
+rel:"Release",dl:"Wir suchen Künstler und Werke, die als Soundtrack des Videospiels Dominion integriert werden, erscheint am 25. August 2027.",
+dw:"Klänge, die wir suchen",t1:"Episch & Orchestral",t2:"Elektronik & Synthwave",t3:"Gesang & Ambient",t4:"Kampf- & Boss-Themen",
+dh:"So funktioniert's",s1:"Tracks vorbereiten",s1d:"Originalwerke, bereit zum Teilen.",s2:"Kontakt aufnehmen",s2d:"Schreib uns per E-Mail oder WhatsApp.",s3:"Wir hören zu",s3d:"Unser Team prüft jede Einsendung.",
+dk:"Kontakt",wa:"Per WhatsApp schreiben",em:"E-Mail senden",nt:"Der E-Mail-Betreff ist bereits ausgefüllt: PreOut Aura For Dominion Game",wm:"Hallo! Ich möchte meine Musik für den Dominion-Soundtrack einreichen."},
+ro:{lb:"Lansare globală Aura+",lt:"Programul de lansare Aura+",ld:"De la festivalul live de la Maniva Skypark până în fiecare țară de pe Pământ: privește lumea cum se aprinde, drapel cu drapel.",lc:"Deschide programul",
+db:"Căutăm artiști",dt:"Coloana sonoră Dominion",dd:"Căutăm artiști și lucrări pentru jocul video Dominion, lansare 25 august 2027.",dc:"Află mai multe",
+mt:"Programul de lansare Aura+",ms:"Întreaga lume se aprinde, țară cu țară",rp:"Reluare",sl:"Arată toate țările",ctr:"țări",la:"Lansare",
+p0:"Festival de lansare · LIVE de la Maniva Skypark",p1:"Restul Europei",p2:"Asia, America de Sud și restul lumii",p3:"Africa și Orientul Mijlociu",
+as:"Asia",sa:"America de Sud",na:"America de Nord și Centrală",oc:"Oceania",af:"Africa",me:"Orientul Mijlociu",eu:"Europa",fin:"Întreaga lume este aprinsă!",
+rel:"Lansare",dl:"Căutăm artiști și lucrări de integrat ca coloană sonoră a jocului video Dominion, care apare pe 25 august 2027.",
+dw:"Sunetele pe care le căutăm",t1:"Epic și Orchestral",t2:"Electronic și Synthwave",t3:"Vocal și Ambient",t4:"Teme de luptă și boss",
+dh:"Cum funcționează",s1:"Pregătește piesele",s1d:"Lucrări originale, gata de trimis.",s2:"Contactează-ne",s2d:"Scrie-ne pe email sau WhatsApp.",s3:"Ascultăm",s3d:"Echipa noastră analizează fiecare propunere.",
+dk:"Contact",wa:"Scrie-ne pe WhatsApp",em:"Trimite un email",nt:"Subiectul emailului este deja completat: PreOut Aura For Dominion Game",wm:"Salut! Aș dori să propun muzica mea pentru coloana sonoră Dominion."},
+ar:{lb:"الإطلاق العالمي لـ Aura+",lt:"جدول إطلاق Aura+",ld:"من المهرجان المباشر في Maniva Skypark إلى كل دولة على وجه الأرض: شاهد العالم يضيء علمًا بعد علم.",lc:"افتح الجدول",
+db:"نبحث عن فنانين",dt:"موسيقى Dominion التصويرية",dd:"نبحث عن فنانين وأعمال للعبة الفيديو Dominion، تصدر في 25 أغسطس 2027.",dc:"اكتشف المزيد",
+mt:"جدول إطلاق Aura+",ms:"العالم كله يضيء، دولة بعد دولة",rp:"إعادة",sl:"عرض كل الدول",ctr:"دولة",la:"الإطلاق",
+p0:"مهرجان الإطلاق · مباشر من Maniva Skypark",p1:"باقي أوروبا",p2:"آسيا وأمريكا الجنوبية وباقي العالم",p3:"أفريقيا والشرق الأوسط",
+as:"آسيا",sa:"أمريكا الجنوبية",na:"أمريكا الشمالية والوسطى",oc:"أوقيانوسيا",af:"أفريقيا",me:"الشرق الأوسط",eu:"أوروبا",fin:"العالم كله مضاء!",
+rel:"الإصدار",dl:"نبحث عن فنانين وأعمال لدمجها كموسيقى تصويرية للعبة الفيديو Dominion التي تصدر في 25 أغسطس 2027.",
+dw:"الأصوات التي نبحث عنها",t1:"ملحمي وأوركسترالي",t2:"إلكتروني وسينث ويف",t3:"غنائي وأمبيينت",t4:"موسيقى المعارك والزعماء",
+dh:"كيف يعمل",s1:"جهّز مقطوعاتك",s1d:"أعمال أصلية جاهزة للمشاركة.",s2:"تواصل معنا",s2d:"راسلنا عبر البريد أو واتساب.",s3:"نستمع",s3d:"يراجع فريقنا كل مشاركة.",
+dk:"التواصل",wa:"راسلنا عبر واتساب",em:"أرسل بريدًا إلكترونيًا",nt:"موضوع البريد مكتوب مسبقًا: PreOut Aura For Dominion Game",wm:"مرحبًا! أود تقديم موسيقاي للموسيقى التصويرية للعبة Dominion."},
+ru:{lb:"Мировой запуск Aura+",lt:"График запуска Aura+",ld:"От живого фестиваля в Maniva Skypark до каждой страны мира: смотрите, как мир загорается, флаг за флагом.",lc:"Открыть график",
+db:"Ищем артистов",dt:"Саундтрек Dominion",dd:"Ищем артистов и произведения для видеоигры Dominion, выход 25 августа 2027.",dc:"Узнать больше",
+mt:"График запуска Aura+",ms:"Весь мир загорается, страна за страной",rp:"Повторить",sl:"Показать все страны",ctr:"стран",la:"Запуск",
+p0:"Фестиваль запуска · LIVE из Maniva Skypark",p1:"Остальная Европа",p2:"Азия, Южная Америка и остальной мир",p3:"Африка и Ближний Восток",
+as:"Азия",sa:"Южная Америка",na:"Северная и Центральная Америка",oc:"Океания",af:"Африка",me:"Ближний Восток",eu:"Европа",fin:"Весь мир освещён!",
+rel:"Релиз",dl:"Мы ищем артистов и произведения для саундтрека видеоигры Dominion, выход 25 августа 2027 года.",
+dw:"Звучание, которое мы ищем",t1:"Эпик и оркестр",t2:"Электроника и синтвейв",t3:"Вокал и эмбиент",t4:"Темы битв и боссов",
+dh:"Как это работает",s1:"Подготовьте треки",s1d:"Оригинальные работы, готовые к отправке.",s2:"Свяжитесь с нами",s2d:"Напишите по email или в WhatsApp.",s3:"Мы слушаем",s3d:"Наша команда изучает каждую заявку.",
+dk:"Контакты",wa:"Написать в WhatsApp",em:"Отправить email",nt:"Тема письма уже заполнена: PreOut Aura For Dominion Game",wm:"Здравствуйте! Хочу предложить свою музыку для саундтрека Dominion."}
+};
+const MAIL='ArtistAura@infohorizon.it',SUBJ='PreOut Aura For Dominion Game',WA='390305409202';
+const EUR="AL 41 20,AD 42.5 1.5,AT 47 14,BY 53 28,BE 50.5 4.5,BA 44 18,BG 42.5 25,HR 45 16,CY 35 33,CZ 49.8 15.5,DK 56 10,EE 59 25.5,FI 64 26,GR 39 22,HU 47 19.5,IS 65 -18,IE 53 -8,LV 57 25,LI 47 9.5,LT 55 24,LU 49.8 6,MT 35.9 14.4,MD 47 29,MC 43.7 7.4,ME 42.7 19.3,NL 52 5.5,MK 41.6 21.7,NO 61 9,PL 52 19,PT 39.5 -8,SM 43.9 12.5,RS 44 21,SK 48.7 19.5,SI 46 14.8,SE 62 15,CH 46.8 8.2,UA 49 32,VA 41.9 12.45,RU 58 60";
+const AS="AF 34 66,AM 40 45,AZ 40.3 47.7,BD 24 90,BT 27.5 90.4,BN 4.5 114.7,KH 12.5 105,CN 35 103,GE 42 43.5,IN 22 79,ID -2 115,JP 36 138,KZ 48 67,KG 41 74.5,LA 19 103,MY 4 102,MV 3.2 73.2,MN 47 104,MM 21 96,NP 28 84,KP 40 127,KR 36.5 127.8,PK 30 70,PH 12 122,SG 1.3 103.8,LK 7.8 80.7,TJ 38.8 71,TH 15 101,TL -8.8 125.8,TM 39 59.5,UZ 41 64,VN 15 107.5,TW 23.7 121";
+const SA="AR -34 -64,BO -17 -65,BR -10 -52,CL -33 -71,CO 4 -73,EC -1.5 -78,GY 5 -59,PY -23 -58,PE -10 -75,SR 4 -56,UY -33 -56,VE 7 -66";
+const NA="CA 58 -100,MX 23 -102,GT 15.5 -90.3,BZ 17.2 -88.5,SV 13.7 -88.9,HN 14.8 -86.6,NI 12.9 -85,CR 10 -84,PA 8.6 -80,CU 21.5 -79,JM 18.1 -77.3,HT 19 -72.4,DO 18.9 -70.5,BS 24.5 -77.5,BB 13.2 -59.5,TT 10.5 -61.3,AG 17.1 -61.8,DM 15.4 -61.3,GD 12.1 -61.7,KN 17.3 -62.7,LC 13.9 -61,VC 13.2 -61.2";
+const OC="AU -25 134,NZ -41 174,PG -6 144,FJ -17.7 178,SB -9.6 160,VU -15.4 167,WS -13.8 -172,TO -21.2 -175.2,KI 1.9 -157.4,FM 6.9 158.2,MH 7.1 171,PW 7.5 134.6,NR -0.5 166.9,TV -8.5 179";
+const AF="DZ 28 3,AO -12 18,BJ 9.5 2.3,BW -22 24,BF 12.3 -1.5,BI -3.4 29.9,CV 16 -24,CM 6 12.5,CF 6.6 20.9,TD 15 19,KM -11.9 43.3,CG -1 15,CD -3 23,CI 7.5 -5.5,DJ 11.8 42.6,EG 27 30,GQ 1.6 10.5,ER 15.2 39.8,SZ -26.5 31.5,ET 9 39.5,GA -0.8 11.6,GM 13.4 -15.3,GH 7.9 -1,GN 10.9 -10.9,GW 12 -15,KE 0.2 37.9,LS -29.6 28.2,LR 6.4 -9.4,LY 27 17,MG -19 46.9,MW -13.3 34.3,ML 17 -3.5,MR 20 -10.9,MU -20.3 57.6,MA 32 -6,MZ -18.7 35.5,NA -22 17,NE 17.6 8,NG 9 8,RW -2 29.9,ST 0.2 6.6,SN 14.5 -14.5,SC -4.7 55.5,SL 8.5 -11.8,SO 5 46,ZA -29 24,SS 7.9 30,SD 15.5 30,TZ -6.4 34.9,TG 8.6 .8,TN 34 9,UG 1.4 32.3,ZM -13.1 27.8,ZW -19 29.9";
+const ME="BH 26 50.5,IR 32 53,IQ 33 44,IL 31.5 34.9,JO 31 36.5,KW 29.3 47.5,LB 33.9 35.9,OM 21 57,PS 31.9 35.2,QA 25.3 51.2,SA 24 45,SY 35 38,TR 39 35,AE 24 54,YE 15.5 48";
+const P=s=>s.split(',').map(x=>{const a=x.split(' ');return{c:a[0],la:+a[1],lo:+a[2]}});
+const G=[
+{ph:0,d:[2026,11,25],k:'',cam:[-35,45,1.6,1],sp:650,c:P("IT 42 12,RO 46 25,DE 51 10,FR 46 2,ES 40 -4,GB 54 -2,US 39 -98")},
+{ph:1,d:[2027,0,1],k:'eu',cam:[25,52,3.1,1],sp:130,c:P(EUR)},
+{ph:2,d:[2027,0,6],k:'as',cam:[95,30,2.2,1],sp:75,c:P(AS)},
+{ph:2,d:[2027,0,6],k:'sa',cam:[-62,-18,2.6,1],sp:110,c:P(SA)},
+{ph:2,d:[2027,0,6],k:'na',cam:[-92,30,2.3,1],sp:90,c:P(NA)},
+{ph:2,d:[2027,0,6],k:'oc',cam:[160,-12,2,1],sp:110,c:P(OC)},
+{ph:3,d:[2027,0,12],k:'af',cam:[22,2,2,1],sp:75,c:P(AF)},
+{ph:3,d:[2027,0,12],k:'me',cam:[42,30,3,1],sp:110,c:P(ME)}];
+const ALL=G.reduce((n,g)=>n+g.c.length,0),FIN=[0,12.5,1,.55];
+const lang=()=>{const l=document.documentElement.lang;return T[l]?l:'en'};
+const t=k=>T[lang()][k];
+const nm=c=>{try{return new Intl.DisplayNames([lang()],{type:'region'}).of(c)}catch(e){return c}};
+const fd=d=>{try{return new Intl.DateTimeFormat(lang(),{day:'numeric',month:'short',year:'numeric'}).format(new Date(d[0],d[1],d[2]))}catch(e){return d.join('-')}};
+const flag=c=>`https://flagcdn.com/w80/${c.toLowerCase()}.png`;
+const $=i=>document.getElementById(i);
+const icons=()=>{try{window.lucide&&lucide.createIcons()}catch(e){}};
+const AR=2.483;let LAND='';
+function land(){if(LAND)return LAND;const W=2400,H=Math.round(W/AR),c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+const X=lo=>(lo+180)/360*W,Y=la=>(85-la)/145*H;
+x.strokeStyle='rgba(139,92,246,.22)';x.lineWidth=1.5;x.beginPath();for(let lo=-180;lo<=180;lo+=30){x.moveTo(X(lo),0);x.lineTo(X(lo),H)}for(let la=-60;la<=80;la+=20){x.moveTo(0,Y(la));x.lineTo(W,Y(la))}x.stroke();
+const poly=[[[-168,66],[-162,70],[-140,70],[-125,70],[-95,72],[-85,68],[-80,63],[-90,58],[-82,52],[-78,57],[-70,60],[-62,58],[-56,52],[-66,45],[-70,42],[-76,35],[-81,31],[-80,25],[-83,29],[-90,30],[-97,27],[-97,20],[-91,18],[-87,21],[-88,16],[-83,10],[-80,8],[-84,9],[-92,15],[-105,20],[-110,24],[-113,31],[-117,32],[-124,40],[-124,48],[-135,58],[-150,60],[-165,60]],
+[[-55,60],[-45,60],[-20,70],[-20,80],[-60,82],[-70,77],[-55,68]],
+[[-80,9],[-72,12],[-62,10],[-52,5],[-50,0],[-35,-6],[-39,-15],[-48,-26],[-58,-35],[-65,-42],[-68,-52],[-72,-54],[-74,-45],[-72,-30],[-70,-18],[-76,-14],[-81,-5],[-80,0],[-77,8]],
+[[-9,37],[-9,43],[-2,44],[-4,48],[2,51],[8,54],[8,57],[11,58],[5,62],[14,68],[25,71],[40,68],[60,69],[70,73],[100,78],[140,73],[180,69],[180,65],[170,60],[160,55],[156,51],[143,59],[135,54],[141,48],[130,42],[127,38],[126,35],[122,40],[121,31],[119,25],[108,21],[106,10],[100,13],[104,2],[100,6],[98,16],[93,20],[88,22],[80,15],[77,8],[73,18],[67,25],[57,26],[50,30],[48,29],[51,25],[56,26],[59,22],[52,16],[43,13],[35,28],[34,31],[36,36],[27,37],[26,40],[23,38],[22,37],[19,41],[14,45],[18,40],[16,38],[12,42],[8,44],[3,43],[-1,37],[-5,36]],
+[[-5,50],[1,51],[2,53],[-2,57],[-3,59],[-6,58],[-5,55],[-3,54],[-5,52]],[[-10,52],[-6,52],[-6,55],[-10,54]],[[-24,64],[-14,64],[-14,66],[-22,66]],
+[[130,32],[135,34],[140,36],[142,40],[141,45],[145,44],[140,41],[137,37],[132,35]],
+[[95,5],[106,-6],[104,-6],[95,2]],[[109,1],[117,7],[119,1],[116,-4],[110,-3]],[[106,-6],[114,-8],[106,-8]],[[131,-1],[141,-3],[150,-10],[141,-9],[132,-3]],[[120,18],[122,18],[126,8],[122,7]],
+[[114,-22],[122,-18],[130,-12],[137,-12],[142,-11],[146,-19],[153,-26],[150,-37],[141,-38],[135,-35],[131,-31],[115,-34],[113,-26]],
+[[172,-34],[178,-38],[175,-41],[172,-41]],[[168,-46],[174,-41],[171,-45]],
+[[-17,21],[-10,30],[-6,36],[10,37],[11,33],[20,31],[32,31],[35,28],[43,12],[51,12],[44,5],[40,-3],[40,-15],[35,-24],[32,-29],[27,-34],[19,-35],[15,-27],[12,-17],[13,-6],[9,4],[-8,4],[-17,14]],
+[[44,-25],[50,-15],[49,-12],[44,-17]]];
+const inP=(lo,la,p)=>{let r=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const a=p[i],b=p[j];if((a[1]>la)!==(b[1]>la)&&lo<(b[0]-a[0])*(la-a[1])/(b[1]-a[1])+a[0])r=!r}return r};
+const st=1.7;x.beginPath();for(let la=83;la>-58;la-=st)for(let lo=-180;lo<180;lo+=st){if(poly.some(p=>inP(lo,la,p))){x.moveTo(X(lo)+3.2,Y(la));x.arc(X(lo),Y(la),3.2,0,7)}}
+x.fillStyle='rgba(34,211,238,.18)';x.fill();
+x.beginPath();for(let la=83;la>-58;la-=st)for(let lo=-180;lo<180;lo+=st){if(poly.some(p=>inP(lo,la,p))){x.moveTo(X(lo)+1.7,Y(la));x.arc(X(lo),Y(la),1.7,0,7)}}
+x.fillStyle='rgba(103,232,249,.85)';x.fill();LAND=c.toDataURL('image/png');return LAND}
+function modal(id,html){let m=$(id);if(!m){m=document.createElement('div');m.id=id;m.className='axm';m.addEventListener('click',e=>{if(e.target===m)close(id)});document.body.appendChild(m)}m.innerHTML=`<div class="axp"><button class="axx" aria-label="close"><i data-lucide="x" class="w-4 h-4"></i></button>${html}</div>`;m.querySelector('.axx').onclick=()=>close(id);return m}
+function open(id){const m=$(id);if(!m)return;m.classList.add('on');document.body.style.overflow='hidden'}
+function close(id){const m=$(id);if(m)m.classList.remove('on');document.body.style.overflow='';RUN++}
+let RUN=0;
+function buildL(){
+const cards=[0,1,2,3].map(p=>{const gs=G.filter(g=>g.ph===p),n=gs.reduce((a,g)=>a+g.c.length,0);
+return `<div class="phc" data-p="${p}"><div class="dt">${fd(gs[0].d)}</div><div class="lb">${t('p'+p)}</div><div class="nn">${n} ${t('ctr')}</div><details><summary>${t('sl')}</summary><div class="chs">${gs.map(g=>(g.k&&gs.length>1?`<b>${t(g.k)}</b>`:'')+g.c.map(c=>`<span class="ch"><img loading="lazy" src="${flag(c.c)}" alt="">${nm(c.c)}</span>`).join('')).join('')}</div></details></div>`}).join('');
+const m=modal('axL',`<div class="axh"><div class="axb" style="display:flex;gap:.4rem;font-size:.65rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#67e8f9"><i data-lucide="radio-tower" class="w-4 h-4"></i>${t('lb')}</div><h3>${t('mt')}</h3><p>${t('ms')}</p></div>
+<div class="map" id="axMap"><div class="stg" id="axStg"><img class="land" src="${land()}" alt=""></div><div class="scan"></div><div class="cnt" id="axCnt">0 / ${ALL}</div><div class="hud" id="axHud"></div></div>
+<div class="phg">${cards}</div><div class="axf"><button class="axr" id="axRp"><i data-lucide="rotate-ccw" class="w-4 h-4"></i>${t('rp')}</button></div>`);
+m.querySelector('#axRp').onclick=run;icons()}
+function cam(c){const mp=$('axMap'),s=$('axStg');if(!mp||!s)return;const cw=mp.clientWidth,ch=mp.clientHeight,SW=cw,SH=cw/AR;s.style.width=SW+'px';s.style.height=SH+'px';
+const px=(c[0]+180)/360*SW,py=(85-c[1])/145*SH;s.style.transform=`translate(${cw/2-px*c[2]}px,${ch/2-py*c[2]}px) scale(${c[2]})`;s.style.setProperty('--k',(c[3]/c[2]).toFixed(3))}
+const sl=ms=>new Promise(r=>setTimeout(r,ms));
+async function run(){const id=++RUN,s=$('axStg');if(!s)return;s.querySelectorAll('.mk').forEach(e=>e.remove());
+const cards=[...document.querySelectorAll('#axL .phc')];cards.forEach(c=>c.className='phc');$('axHud').innerHTML='';
+s.style.transition='none';cam([0,12.5,1.15,1]);void s.offsetWidth;s.style.transition='';
+let n=0;await sl(500);
+for(const g of G){if(RUN!==id)return;cards.forEach((c,i)=>{c.classList.toggle('on',i===g.ph);c.classList.toggle('dn',i<g.ph)});cam(g.cam);await sl(1500);
+for(const c of g.c){if(RUN!==id)return;const x=(c.lo+180)/360*100,y=(85-c.la)/145*100;const e=document.createElement('div');e.className='mk';e.style.cssText=`left:${x}%;top:${y}%`;e.innerHTML=`<div class="mi"><div class="mf" style="background-image:url(${flag(c.c)})"></div></div>`;s.appendChild(e);
+$('axCnt').textContent=(++n)+' / '+ALL;$('axHud').innerHTML=`<div class="hd">${fd(g.d)}</div><div class="hc"><span>${nm(c.c)}</span><img src="${flag(c.c)}" alt=""></div><div class="hp">${t('la')} · ${t('p'+g.ph).split('·')[0]}</div>`;await sl(g.sp)}
+await sl(600)}
+if(RUN!==id)return;cards.forEach(c=>{c.classList.remove('on');c.classList.add('dn')});cam(FIN);$('axHud').innerHTML=`<div class="hd">🌍 ${ALL}</div><div class="hc"><span>${t('fin')}</span></div>`}
+function buildD(){
+const tl=[['castle','t1'],['audio-waveform','t2'],['mic-vocal','t3'],['swords','t4']].map(a=>`<div class="tl"><i data-lucide="${a[0]}"></i>${t(a[1])}</div>`).join('');
+const stp=[['s1'],['s2'],['s3']].map((a,i)=>`<div class="st"><span>${i+1}</span><div><b>${t(a[0])}</b><small>${t(a[0]+'d')}</small></div></div>`).join('');
+let rel;try{rel=new Intl.DateTimeFormat(lang(),{day:'numeric',month:'long',year:'numeric'}).format(new Date(2027,7,25))}catch(e){rel='25/08/2027'}
+const notes=[8,22,38,54,70,86].map((l,i)=>`<i class="fn" style="left:${l}%;top:60%;animation-delay:${-i*1.1}s;font-style:normal;font-size:${1+i%3*.5}rem">${['♪','♫','✦','♬','♪','✧'][i]}</i>`).join('');
+const m=modal('axD',`<div class="dh"><svg viewBox="0 0 800 200" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="dg" x1="0" x2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#d4af37"/></linearGradient></defs><g fill="none" stroke="url(#dg)" stroke-width="1.5" opacity=".6"><circle cx="400" cy="100" r="60"/><circle cx="400" cy="100" r="95"/><circle cx="400" cy="100" r="140"/><circle cx="400" cy="100" r="190"/></g><g fill="url(#dg)" opacity=".7">${Array.from({length:40},(_,i)=>`<rect x="${i*20+4}" y="${190-(10+Math.abs(Math.sin(i*1.7))*38)}" width="8" height="${10+Math.abs(Math.sin(i*1.7))*38}" rx="3"><animate attributeName="height" values="${10+Math.abs(Math.sin(i*1.7))*38};${14+Math.abs(Math.cos(i*.9))*50};${10+Math.abs(Math.sin(i*1.7))*38}" dur="${1.2+i%5*.25}s" repeatCount="indefinite"/><animate attributeName="y" values="${190-(10+Math.abs(Math.sin(i*1.7))*38)};${190-(14+Math.abs(Math.cos(i*.9))*50)};${190-(10+Math.abs(Math.sin(i*1.7))*38)}" dur="${1.2+i%5*.25}s" repeatCount="indefinite"/></rect>`).join('')}</g></svg>${notes}<div class="em"><i data-lucide="crown" style="width:3.4rem;height:3.4rem"></i></div></div>
+<div class="db"><span class="dd"><i data-lucide="calendar-days" class="w-4 h-4"></i>${t('rel')}: ${rel}</span><h3>Dominion</h3><p class="ld"><i data-lucide="gamepad-2" class="w-4 h-4" style="display:inline;color:#fcd34d"></i> ${t('dl')}</p>
+<h4>${t('dw')}</h4><div class="tg">${tl}</div><h4>${t('dh')}</h4><div class="sg">${stp}</div><h4>${t('dk')}</h4>
+<div class="cb"><a class="cbtn wa" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(t('wm'))}"><i data-lucide="message-circle" class="w-6 h-6"></i><span>${t('wa')}<small dir="ltr">+39 030 540 9202</small></span></a>
+<a class="cbtn em" href="mailto:${MAIL}?subject=${encodeURIComponent(SUBJ)}"><i data-lucide="mail" class="w-6 h-6"></i><span>${t('em')}<small>${MAIL}</small></span></a></div><p class="nt">${t('nt')}</p></div>`);icons()}
+function cardsRender(){const set=(i,v)=>{const e=$(i);if(e)e.textContent=v};
+set('axlb',t('lb'));set('axlt',t('lt'));set('axld',t('ld'));set('axlc',t('lc'));set('axdb',t('db'));set('axdt',t('dt'));set('axdd',t('dd'));set('axdc',t('dc'))}
+function openL(){buildL();open('axL');requestAnimationFrame(()=>setTimeout(run,350))}
+function openD(){buildD();open('axD')}
+function lm(){return ['axL','axD'].find(i=>$(i)&&$(i).classList.contains('on'))}
+function refresh(){cardsRender();const o=lm();if(o==='axL'){buildL();setTimeout(run,300)}else if(o==='axD')buildD()}
+window.AX={openL,openD};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const o=lm();if(o)close(o)}});
+const sl0=window.setLang;window.setLang=function(c){sl0.apply(this,arguments);refresh()};
+$('axCL').onclick=openL;$('axCD').onclick=openD;cardsRender();icons();
+})();
+
 </script>
 </body>
 </html>
