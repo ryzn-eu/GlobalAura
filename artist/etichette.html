@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Consegna dei master · Aura Artist</title>
+<link rel="stylesheet" href="./assets/index-DPoGdaDk.css">
+<style>main{width:min(760px,92%);margin:7vh auto}a{color:var(--primary)}code,pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75}pre{background:var(--bg);padding:16px;border-radius:12px}p{line-height:1.75}#status{color:var(--peach)}</style>
+<main class="stack"><a href="./#labels">← Aura Artist</a><h1>Consegna dei master</h1>
+<section class="panel stack"><h2>API per le etichette · v1</h2><p id="status" role="status">Attivazione da verificare. Non inviare master finché lo staff non ha abilitato la tua chiave.</p><code id="endpoint"></code>
+<p>Richiedi allo staff un token dedicato al profilo dell’artista. Ogni chiave dura 90 giorni e può essere revocata. Conservala nel gestore dei segreti del tuo server. Non inserirla nel browser, in un URL o nel codice pubblico.</p></section>
+<section class="panel stack"><h2>1. Prepara la consegna</h2><p>Un brano per richiesta. Formato WAV PCM a 16 o 24 bit, mono o stereo, a 44,1, 48, 88,2 o 96 kHz. Limite di 30.000.000 byte. Per master più grandi contatta lo staff prima della consegna. Usa l’ISRC assegnato, senza trattini.</p>
+<h2>2. Invia dal tuo server</h2><p>Imposta AURA_API con l’indirizzo verificato, compreso /v1. Imposta AURA_TOKEN e AURA_ISRC nel tuo ambiente. Esempio per Node.js 22.</p>
+<pre>import {readFile} from 'node:fs/promises'
+import {createHash} from 'node:crypto'
+const {AURA_API, AURA_TOKEN, AURA_ISRC} = process.env
+const body = await readFile('master.wav')
+const data = {title:'Titolo', artist:'Artista', isrc:AURA_ISRC}
+const metadata = Buffer.from(JSON.stringify(data)).toString('base64url')
+const res = await fetch(AURA_API+'/tracks', {
+ method:'POST', redirect:'error', body,
+ headers:{
+  'X-Aura-Token':AURA_TOKEN,
+  'Content-Type':'audio/wav',
+  'X-Aura-Metadata':metadata,
+  'X-Content-SHA256':createHash('sha256').update(body).digest('hex')
+ }
+})
+if (!res.ok) throw Error('HTTP '+res.status)
+console.log(await res.json())</pre></section>
+<section class="panel stack"><h2>3. Verifica la ricezione</h2><p>Salva l’id e verifica lo SHA-256 restituito. Richiedi <code>GET /tracks/{id}</code> con la stessa autorizzazione. Gli stati sono ricevuto, approvato e respinto. L’approvazione è editoriale e non indica la pubblicazione negli store.</p>
+<p>Lo stesso ISRC sullo stesso profilo con identico contenuto e chiave restituisce la consegna esistente. Per un conflitto 409 contatta lo staff. Per 401 o 403 verifica la chiave, per 400 i metadati, per 413 la dimensione, per 415 il WAV e per 422 l’hash. Riprova con attesa progressiva solo per errori temporanei.</p></section></main>
+<script type="module">
+const base='https://aura-artist-labels.plushharp16.chatgpt.site/v1'
+try{
+ const r=await fetch(base+'/health',{redirect:'error',cache:'no-store'})
+ if(r.ok&&(await r.json()).service==='aura-labels-v1'){
+ document.getElementById('status').textContent='Servizio raggiungibile. È richiesta una chiave abilitata dallo staff.'
+ document.getElementById('endpoint').textContent=base
+ }
+}catch{}
+</script></html>
