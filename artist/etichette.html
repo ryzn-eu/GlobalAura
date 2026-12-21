@@ -27,7 +27,7 @@ console.log(await res.json())</pre></section>
 <section class="panel stack"><h2>3. Verifica la ricezione</h2><p>Salva l’id e verifica lo SHA-256 restituito. Richiedi <code>GET /tracks/{id}</code> con la stessa autorizzazione. Gli stati sono ricevuto, approvato e respinto. L’approvazione è editoriale e non indica la pubblicazione negli store.</p>
 <p>Lo stesso ISRC sullo stesso profilo con identico contenuto e chiave restituisce la consegna esistente. Per un conflitto 409 contatta lo staff. Per 401 o 403 verifica la chiave, per 400 i metadati, per 413 la dimensione, per 415 il WAV e per 422 l’hash. Riprova con attesa progressiva solo per errori temporanei.</p></section></main>
 <script type="module">
-const base='https://aura-artist-labels.plushharp16.chatgpt.site/v1'
+const base='https://aura-artist-labels.pages.dev/v1'
 try{
  const r=await fetch(base+'/health',{redirect:'error',cache:'no-store'})
  if(r.ok&&(await r.json()).service==='aura-labels-v1'){
