@@ -27,12 +27,18 @@ console.log(await res.json())</pre></section>
 <section class="panel stack"><h2>3. Verifica la ricezione</h2><p>Salva l’id e verifica lo SHA-256 restituito. Richiedi <code>GET /tracks/{id}</code> con la stessa autorizzazione. Gli stati sono ricevuto, approvato e respinto. L’approvazione è editoriale e non indica la pubblicazione negli store.</p>
 <p>Lo stesso ISRC sullo stesso profilo con identico contenuto e chiave restituisce la consegna esistente. Per un conflitto 409 contatta lo staff. Per 401 o 403 verifica la chiave, per 400 i metadati, per 413 la dimensione, per 415 il WAV e per 422 l’hash. Riprova con attesa progressiva solo per errori temporanei.</p></section></main>
 <script type="module">
-const base='https://aura-artist-labels.pages.dev/v1'
+async function chooseAuraAPI(){
+ for(const base of ['https://api.pl-globalaura.com/v1','https://aura-artist-labels.pages.dev/v1']){
+  try{
+   const status=await fetch(base+'/health',{signal:AbortSignal.timeout(3500),cache:'no-store',redirect:'error',credentials:'omit'})
+   if(status.ok&&(await status.json()).service==='aura-labels-v1')return base
+  }catch{}
+ }
+ throw Error('API non disponibile')
+}
 try{
- const r=await fetch(base+'/health',{redirect:'error',cache:'no-store'})
- if(r.ok&&(await r.json()).service==='aura-labels-v1'){
+ const base=await chooseAuraAPI()
  document.getElementById('status').textContent='Servizio raggiungibile. È richiesta una chiave abilitata dallo staff.'
  document.getElementById('endpoint').textContent=base
- }
-}catch{}
+}catch{document.getElementById('status').textContent='Servizio non raggiungibile. Riprova prima di inviare master.'}
 </script></html>
