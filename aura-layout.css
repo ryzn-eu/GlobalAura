@@ -1,0 +1,69 @@
+/* Keep the account, language and portal clear of the translated links. */
+nav.glass-panel > div:first-child {
+  max-width: 1760px;
+  gap: 16px;
+}
+nav.glass-panel > div:first-child > div {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+nav.glass-panel > div:first-child > div:nth-child(2) {
+  gap: clamp(12px, 1vw, 20px);
+}
+nav.glass-panel #mobile-menu:not(.open) {
+  padding: 0;
+  visibility: hidden;
+}
+nav.glass-panel #mobile-menu.open {
+  max-height: calc(100dvh - 80px);
+  overflow-y: auto;
+}
+nav.glass-panel #mobile-menu-btn {
+  display: inline-flex;
+}
+nav.glass-panel #mobile-menu {
+  display: flex;
+}
+nav.glass-panel > div:first-child > div:nth-child(2) {
+  display: none;
+}
+nav.glass-panel .hz-wide > div:nth-child(2) {
+  display: flex !important;
+}
+nav.glass-panel .hz-wide #mobile-menu-btn,
+nav.glass-panel .hz-wide + #mobile-menu {
+  display: none;
+}
+@media (max-width: 1179px) {
+  nav.glass-panel > div:first-child > div:last-child > div:first-child {
+    display: none;
+  }
+}
+@media (max-width: 960px) {
+  nav.glass-panel > div:first-child > div:first-child > span {
+    display: none;
+  }
+}
+@media (max-width: 490px) {
+  nav.glass-panel > div:first-child {
+    padding-inline: 10px;
+    gap: 5px;
+  }
+  nav.glass-panel > div:first-child > div:last-child {
+    gap: 5px;
+  }
+  nav.glass-panel .aura-mark {
+    width: 28px;
+  }
+  nav.glass-panel .aura-brand {
+    gap: 4px;
+  }
+  nav.glass-panel #mobile-menu-btn {
+    padding: 4px;
+  }
+}
+#lang-dropdown-wrapper .dropdown-menu {white-space:normal;overflow-y:auto;max-height:70dvh}
+#lang-dropdown-wrapper .dropdown-menu button {display:block}
+@media(min-width:1200px) and (max-width:1550px){
+ nav.glass-panel>div:first-child>div:last-child>div:first-child, nav.glass-panel>div:first-child>div:first-child>span {display:none}
+}
