@@ -272,6 +272,18 @@ body.xm nav::after{content:"";position:absolute;left:0;right:0;bottom:-9px;heigh
 @media(prefers-reduced-motion:reduce){.xs,body.xm nav::after{animation:none}.fx{opacity:1;transform:none}}
 </style>
 <script defer src="./horizon-holidays.js"></script><link rel="stylesheet" href="./aura-layout.css"><script defer src="./aura-layout.js"></script>
+<style>
+.am-links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:stretch;margin:22px auto 0;max-width:680px}
+.am-links a{display:flex;flex:1 1 152px;align-items:center;justify-content:center;gap:10px;padding:12px 14px;min-height:56px;border:1px solid #ffffff36;border-radius:17px;background:#ffffff0b;color:#fff;text-decoration:none;transition:background .18s,border-color .18s}
+.am-links a:first-child{color:#061b1c;background:#75f3d9;border-color:transparent}
+.am-links svg{width:21px;height:21px;flex:none}
+.am-links strong{font-size:15px;line-height:1.28;text-align:start;white-space:nowrap}
+.am-links small{display:block;font:500 12px/1.4 system-ui;opacity:.85}
+.am-links a:hover,.am-links a:focus-visible{border-color:#75f3d9;background:#233d45; color:white}
+.am-links a:focus-visible{outline:2px solid white;outline-offset:3px}
+.am-links a:first-child:hover{background:#aaffed;color:#061b1c}
+@media(max-width:580px){.am-links{max-width:390px}.am-links a{flex-basis:100%;justify-content:flex-start;padding-inline:22px}}
+</style>
 </head>
 <body class="antialiased selection:bg-violet-500 selection:text-white overflow-hidden"> <audio id="bg-audio" loop src="https://cdn.ai-music-generator.ai/NmM0YjJmZTUtNDk1ZC00YWM2LWEwMGQtMmJiNDZiZGI2MjM5.mp3"></audio>
 
@@ -342,7 +354,7 @@ body.xm nav::after{content:"";position:absolute;left:0;right:0;bottom:-9px;heigh
                     </div>
                 </div>
 
-                <a href="https://ryzn-eu.github.io/AuraEU/" target="_blank" class="hidden md:flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold border border-white/20 hover:bg-white/10 transition">
+                <a href="#download" class="hidden md:flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold border border-white/20 hover:bg-white/10 transition">
                     <i data-lucide="smartphone" class="w-4 h-4"></i> <span data-i18n="nav_app">App</span>
                 </a>
                 <a href="/artist/" class="hidden sm:flex items-center gap-2 btn-primary px-6 py-2.5 rounded-full text-sm font-bold text-white">
@@ -399,14 +411,8 @@ body.xm nav::after{content:"";position:absolute;left:0;right:0;bottom:-9px;heigh
                 Aura by Horizon connects your talent directly with a global audience. Sign digital record deals, upload high-fidelity masters, and manage royalties in a unified ecosystem managed internally by the Aura Team via Horizon Global.
             </p>
             
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 px-4">
-                <a href="/artist/" class="w-full sm:w-auto flex items-center justify-center gap-3 btn-primary px-6 md:px-8 py-4 rounded-full text-base md:text-lg font-bold text-white shadow-xl">
-                    <span data-i18n="btn_portal">Access Artist Portal</span> <i data-lucide="arrow-right" class="w-5 h-5"></i>
-                </a>
-<button id="heroLic" type="button" class="w-full sm:w-auto flex items-center justify-center gap-3 px-6 md:px-8 py-4 rounded-full text-base md:text-lg font-bold border border-yellow-400/50 text-yellow-100 hover:bg-yellow-400/10 transition" style="background:linear-gradient(120deg,rgba(212,175,55,.22),rgba(139,92,246,.14))">🔑 <span id="heroLicT">Aura+</span></button>
-                <a href="https://www.aurasound.it" target="_blank" rel="noopener" class="w-full sm:w-auto flex items-center justify-center gap-3 px-6 md:px-8 py-4 rounded-full text-base md:text-lg font-bold text-white border border-green-400/40 bg-green-500/10 hover:bg-green-500/20 transition">
-                    <i data-lucide="download" class="w-5 h-5 text-green-400"></i> <span data-i18n="btn_download">Download for Android</span>
-                </a>
+<div class="am-links" role="group" aria-label="Aura Music"><a href="https://github.com/ryzn-eu/AuraEU/releases/latest/download/europee.aura.horizon.global.apk"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><strong>Android<small>Aura Music · APK</small></strong></a><a href="https://ryzn-eu.github.io/hubsoft-ios/setup.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8q3 0 3 3v14q0 3-3 3H8q-3 0-3-3V5q0-3 3-3M11 18h2"/></svg><strong>iPhone<small>Horizon Engine</small></strong></a><a href="https://pl-globalaura.com/artist/"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17V5l12-3v12M9 17a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0M21 14a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0"/></svg><strong>AuraArtist<small>Artists & labels</small></strong></a></div><a href="https://ryzn-eu.github.io/hubsoft-ios/" style="display:block;text-align:center;margin-top:12px;color:#99eadd;font-size:13px;font-weight:600">Horizon Store ↗</a><div class="mt-5 flex justify-center"><button id="heroLic" type="button" class="w-full sm:w-auto flex items-center justify-center gap-3 px-6 md:px-8 py-4 rounded-full text-base md:text-lg font-bold border border-yellow-400/50 text-yellow-100 hover:bg-yellow-400/10 transition" style="background:linear-gradient(120deg,rgba(212,175,55,.22),rgba(139,92,246,.14))">🔑 <span id="heroLicT">Aura+</span></button>
+</div>
             </div>
             <div class="eq" aria-hidden="true"><i style="animation-delay:-0.00s"></i><i style="animation-delay:-0.13s"></i><i style="animation-delay:-0.26s"></i><i style="animation-delay:-0.39s"></i><i style="animation-delay:-0.52s"></i><i style="animation-delay:-0.65s"></i><i style="animation-delay:-0.78s"></i><i style="animation-delay:-0.91s"></i><i style="animation-delay:-1.04s"></i><i style="animation-delay:-1.17s"></i><i style="animation-delay:-0.10s"></i><i style="animation-delay:-0.23s"></i><i style="animation-delay:-0.36s"></i><i style="animation-delay:-0.49s"></i><i style="animation-delay:-0.62s"></i><i style="animation-delay:-0.75s"></i><i style="animation-delay:-0.88s"></i><i style="animation-delay:-1.01s"></i><i style="animation-delay:-1.14s"></i><i style="animation-delay:-0.07s"></i><i style="animation-delay:-0.20s"></i><i style="animation-delay:-0.33s"></i><i style="animation-delay:-0.46s"></i><i style="animation-delay:-0.59s"></i><i style="animation-delay:-0.72s"></i><i style="animation-delay:-0.85s"></i><i style="animation-delay:-0.98s"></i><i style="animation-delay:-1.11s"></i></div>
         </div>
@@ -622,15 +628,11 @@ body.xm nav::after{content:"";position:absolute;left:0;right:0;bottom:-9px;heigh
                         <i data-lucide="smartphone" class="w-8 h-8 md:w-10 md:h-10"></i>
                     </div>
                     <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-green-500/10 border border-green-500/30 text-green-400 text-[10px] md:text-xs font-bold uppercase tracking-widest mb-5">
-                        <i data-lucide="check-circle" class="w-4 h-4"></i> <span data-i18n="dl_badge">Available on Android</span>
+                        <i data-lucide="check-circle" class="w-4 h-4"></i> <span >Android · iPhone</span>
                     </div>
                     <h2 class="text-3xl md:text-5xl font-bold mb-4" data-i18n="dl_title">Download <span class="text-gradient">Aura&trade;</span></h2>
-                    <p class="text-sm md:text-base text-gray-400 max-w-xl mx-auto mb-8 leading-relaxed" data-i18n="dl_desc">Get the Aura app and listen to the artists of the pre-launch showcase. Right now the app is available for Android only.</p>
-                    <a href="https://www.aurasound.it" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-3 btn-primary px-8 md:px-10 py-4 rounded-full text-base md:text-lg font-bold text-white shadow-xl">
-                        <i data-lucide="download" class="w-5 h-5"></i> <span data-i18n="dl_android_btn">Download for Android</span>
-                    </a>
-                    <p class="text-xs text-gray-500 mt-5 font-mono">www.aurasound.it</p>
-                    <p class="text-xs text-gray-500 mt-4 max-w-md mx-auto leading-relaxed" data-i18n="dl_other">iOS, Windows and Linux: coming soon as a next-gen PWA.</p>
+                    <p class="text-sm md:text-base text-gray-400 max-w-xl mx-auto mb-8 leading-relaxed" data-i18n="dl_desc">Get the Aura app and listen to the artists of the pre-launch showcase.</p>
+<div class="am-links" role="group" aria-label="Aura Music"><a href="https://github.com/ryzn-eu/AuraEU/releases/latest/download/europee.aura.horizon.global.apk"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><strong>Android<small>Aura Music · APK</small></strong></a><a href="https://ryzn-eu.github.io/hubsoft-ios/setup.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8q3 0 3 3v14q0 3-3 3H8q-3 0-3-3V5q0-3 3-3M11 18h2"/></svg><strong>iPhone<small>Horizon Engine</small></strong></a><a href="https://pl-globalaura.com/artist/"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17V5l12-3v12M9 17a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0M21 14a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0"/></svg><strong>AuraArtist<small>Artists & labels</small></strong></a></div><a href="https://ryzn-eu.github.io/hubsoft-ios/" style="display:block;text-align:center;margin-top:12px;color:#99eadd;font-size:13px;font-weight:600">Horizon Store ↗</a>
                 </div>
             </div>
         </div>
@@ -706,7 +708,7 @@ body.xm nav::after{content:"";position:absolute;left:0;right:0;bottom:-9px;heigh
                     Aura is an immersive streaming ecosystem developed by <strong>Horizon Global (Conglomerato)</strong>. Rights management, artist royalties, and distribution logistics are officially and internally operated by the Aura Team through our dedicated division, <strong>Horizon Global</strong>.
                 </p>
                 <div class="flex gap-4">
-                    <a href="https://ryzn-eu.github.io/AuraEU/" target="_blank" class="p-2.5 glass-panel rounded-full hover:bg-white/10 text-gray-300 transition" title="Listener App">
+                    <a href="#download" class="p-2.5 glass-panel rounded-full hover:bg-white/10 text-gray-300 transition" title="Listener App">
                         <i data-lucide="music" class="w-5 h-5"></i>
                     </a>
                     <a href="/artist/" class="p-2.5 glass-panel rounded-full hover:bg-white/10 text-cyan-400 transition" title="Artist Portal">
@@ -1016,7 +1018,7 @@ body.xm nav::after{content:"";position:absolute;left:0;right:0;bottom:-9px;heigh
                 roy_c1_tag: "Active now", roy_c1_period: "Pre-launch · until 2 Jan 2027", roy_c1_basis: "Streams · 100% of net", roy_c1_note: "No percentage is withheld on royalties during the pre-launch period.",
                 roy_c2_tag: "Coming soon", roy_c2_period: "From 3 Jan 2027", roy_tba: "To be announced", roy_c2_share: "Advantageous rates", roy_c2_basis: "Streams", roy_c2_note: "The post-launch price list will be communicated by Horizon Global to all artists on board.",
                 dl_badge: "Available on Android", dl_title: "Download <span class='text-gradient'>Aura™</span>",
-                dl_desc: "Get the Aura app and listen to the artists of the pre-launch showcase. Right now the app is available for Android only.",
+                dl_desc: "Get the Aura app and listen to the artists of the pre-launch showcase.",
                 dl_android_btn: "Download for Android", dl_other: "iOS, Windows and Linux: coming soon as a next-gen PWA."
             },
             it: {
@@ -1031,7 +1033,7 @@ body.xm nav::after{content:"";position:absolute;left:0;right:0;bottom:-9px;heigh
                 roy_c1_tag: "Attivo ora", roy_c1_period: "Pre-lancio · fino al 2 gen 2027", roy_c1_basis: "Stream · 100% del netto", roy_c1_note: "Nessuna percentuale viene trattenuta sulle royalty durante il periodo di pre-lancio.",
                 roy_c2_tag: "In arrivo", roy_c2_period: "Dal 3 gen 2027", roy_tba: "Da annunciare", roy_c2_share: "Tariffe vantaggiose", roy_c2_basis: "Stream", roy_c2_note: "Il listino post-lancio sarà comunicato da Horizon Global a tutti gli artisti a bordo.",
                 dl_badge: "Disponibile su Android", dl_title: "Scarica <span class='text-gradient'>Aura™</span>",
-                dl_desc: "Scarica l'app Aura e ascolta gli artisti della vetrina di pre-lancio. Al momento l'app è disponibile solo per Android.",
+                dl_desc: "Scarica l'app Aura e ascolta gli artisti della vetrina di pre-lancio.",
                 dl_android_btn: "Scarica per Android", dl_other: "iOS, Windows e Linux: in arrivo come PWA di nuova generazione."
             },
             es: {
@@ -1046,7 +1048,7 @@ body.xm nav::after{content:"";position:absolute;left:0;right:0;bottom:-9px;heigh
                 roy_c1_tag: "Activo ahora", roy_c1_period: "Prelanzamiento · hasta el 2 ene 2027", roy_c1_basis: "Streams · 100% del neto", roy_c1_note: "No se retiene ningún porcentaje de las regalías durante el prelanzamiento.",
                 roy_c2_tag: "Próximamente", roy_c2_period: "Desde el 3 ene 2027", roy_tba: "Por anunciar", roy_c2_share: "Tarifas ventajosas", roy_c2_basis: "Streams", roy_c2_note: "Horizon Global comunicará las tarifas posteriores al lanzamiento a todos los artistas.",
                 dl_badge: "Disponible en Android", dl_title: "Descarga <span class='text-gradient'>Aura™</span>",
-                dl_desc: "Descarga la app de Aura y escucha a los artistas del escaparate de prelanzamiento. Por ahora la app solo está disponible para Android.",
+                dl_desc: "Descarga la app de Aura y escucha a los artistas del escaparate de prelanzamiento.",
                 dl_android_btn: "Descargar para Android", dl_other: "iOS, Windows y Linux: próximamente como PWA de nueva generación."
             },
             de: {
@@ -1061,7 +1063,7 @@ body.xm nav::after{content:"";position:absolute;left:0;right:0;bottom:-9px;heigh
                 roy_c1_tag: "Jetzt aktiv", roy_c1_period: "Pre-Launch · bis 2. Jan 2027", roy_c1_basis: "Streams · 100 % des Nettos", roy_c1_note: "Während des Pre-Launch-Zeitraums wird kein Prozentsatz der Tantiemen einbehalten.",
                 roy_c2_tag: "Demnächst", roy_c2_period: "Ab 3. Jan 2027", roy_tba: "Wird bekannt gegeben", roy_c2_share: "Vorteilhafte Konditionen", roy_c2_basis: "Streams", roy_c2_note: "Die Preisliste nach dem Launch wird von Horizon Global allen Künstlern mitgeteilt.",
                 dl_badge: "Verfügbar für Android", dl_title: "<span class='text-gradient'>Aura™</span> herunterladen",
-                dl_desc: "Lade die Aura-App herunter und höre die Künstler der Pre-Launch-Vitrine. Aktuell ist die App nur für Android verfügbar.",
+                dl_desc: "Lade die Aura-App herunter und höre die Künstler der Pre-Launch-Vitrine.",
                 dl_android_btn: "Für Android herunterladen", dl_other: "iOS, Windows und Linux: bald als PWA der nächsten Generation."
             },
             ro: {
@@ -1076,7 +1078,7 @@ body.xm nav::after{content:"";position:absolute;left:0;right:0;bottom:-9px;heigh
                 roy_c1_tag: "Activ acum", roy_c1_period: "Pre-lansare · până la 2 ian 2027", roy_c1_basis: "Ascultări · 100% din net", roy_c1_note: "Nu se reține niciun procent din redevențe în perioada de pre-lansare.",
                 roy_c2_tag: "În curând", roy_c2_period: "Din 3 ian 2027", roy_tba: "De anunțat", roy_c2_share: "Tarife avantajoase", roy_c2_basis: "Ascultări", roy_c2_note: "Lista de prețuri de după lansare va fi comunicată de Horizon Global tuturor artiștilor.",
                 dl_badge: "Disponibil pe Android", dl_title: "Descarcă <span class='text-gradient'>Aura™</span>",
-                dl_desc: "Descarcă aplicația Aura și ascultă artiștii din vitrina de pre-lansare. Momentan aplicația este disponibilă doar pentru Android.",
+                dl_desc: "Descarcă aplicația Aura și ascultă artiștii din vitrina de pre-lansare.",
                 dl_android_btn: "Descarcă pentru Android", dl_other: "iOS, Windows și Linux: în curând ca PWA de nouă generație."
             },
             ar: {
@@ -1091,7 +1093,7 @@ body.xm nav::after{content:"";position:absolute;left:0;right:0;bottom:-9px;heigh
                 roy_c1_tag: "متاح الآن", roy_c1_period: "ما قبل الإطلاق · حتى 2 يناير 2027", roy_c1_basis: "الاستماعات · 100% من الصافي", roy_c1_note: "لا تُقتطع أي نسبة من الأرباح خلال فترة ما قبل الإطلاق.",
                 roy_c2_tag: "قريباً", roy_c2_period: "من 3 يناير 2027", roy_tba: "سيُعلن لاحقاً", roy_c2_share: "أسعار مميزة", roy_c2_basis: "الاستماعات", roy_c2_note: "ستقوم Horizon Global بإبلاغ جميع الفنانين بقائمة الأسعار بعد الإطلاق.",
                 dl_badge: "متاح على أندرويد", dl_title: "حمّل <span class='text-gradient'>Aura™</span>",
-                dl_desc: "حمّل تطبيق Aura واستمع إلى فناني واجهة ما قبل الإطلاق. حالياً التطبيق متاح لنظام أندرويد فقط.",
+                dl_desc: "حمّل تطبيق Aura واستمع إلى فناني واجهة ما قبل الإطلاق.",
                 dl_android_btn: "تحميل لنظام أندرويد", dl_other: "iOS وWindows وLinux: قريباً عبر تطبيق PWA من الجيل الجديد."
             },
             ru: {
@@ -1106,7 +1108,7 @@ body.xm nav::after{content:"";position:absolute;left:0;right:0;bottom:-9px;heigh
                 roy_c1_tag: "Действует сейчас", roy_c1_period: "Предзапуск · до 2 янв 2027", roy_c1_basis: "Стримы · 100% от нетто", roy_c1_note: "В период предзапуска проценты с роялти не удерживаются.",
                 roy_c2_tag: "Скоро", roy_c2_period: "С 3 янв 2027", roy_tba: "Будет объявлено", roy_c2_share: "Выгодные ставки", roy_c2_basis: "Стримы", roy_c2_note: "Прайс-лист после запуска Horizon Global сообщит всем артистам.",
                 dl_badge: "Доступно на Android", dl_title: "Скачайте <span class='text-gradient'>Aura™</span>",
-                dl_desc: "Скачайте приложение Aura и слушайте артистов с витрины предзапуска. Сейчас приложение доступно только для Android.",
+                dl_desc: "Скачайте приложение Aura и слушайте артистов с витрины предзапуска.",
                 dl_android_btn: "Скачать для Android", dl_other: "iOS, Windows и Linux: скоро в виде PWA нового поколения."
             }
         };
@@ -1134,7 +1136,7 @@ body.xm nav::after{content:"";position:absolute;left:0;right:0;bottom:-9px;heigh
          [["When does the 10% start?","Until 2 January 2027 retention is 0%. From then on the standard plan applies: 10% fixed on net stream revenue."],["Da quando vale il 10%?","Fino al 2 gennaio 2027 la trattenuta è 0%. Da allora vale il piano standard: 10% fisso sul netto degli stream."]],
          [["How do I upload my music?","Through AuraLimited, which also places your music in the Aura™ showcase."],["Come carico la mia musica?","Tramite AuraLimited, che mette anche la tua musica in vetrina su Aura™."]],
          [["On what is payment calculated?","On your streams, applied to net revenue."],["Su cosa si calcola il pagamento?","Sui tuoi stream, applicato al netto."]],
-         [["Where can I download the app?","At www.aurasound.it — currently Android only."],["Dove scarico l'app?","Su www.aurasound.it — al momento solo Android."]]
+         [["Where can I download the app?","Choose Android or iPhone in Download."],["Dove scarico l'app?","Scegli Android o iPhone nella sezione Download."]]
         ];
         function renderPrice(l){
           const i=(l==='it')?1:0;
@@ -1218,7 +1220,7 @@ const genKey=()=>`AURA-${3*rnd(34,333333)}-${8*rnd(13,125000)}-${[4,16,36,64][rn
 const exists=k=>new Promise(r=>onValue(ref(db,'licenses_v2/'+k),s=>r(s.exists()),{onlyOnce:true}));
 window.lui=function(){const h=$('heroLicT');if(h)h.textContent=lic&&lic.licenseKey?lt('show'):lt('cta')};
 function licBlock(){const b='<div class="mt-5 rounded-2xl p-4" style="background:linear-gradient(135deg,rgba(212,175,55,.18),rgba(139,92,246,.1));border:1px solid rgba(212,175,55,.35)"><p class="text-[10px] uppercase tracking-widest font-bold text-yellow-300">🔑 '+lt('bd')+'</p>';
- if(lic&&lic.licenseKey)return b+`<code class="block mt-3 text-base md:text-lg font-bold tracking-wider break-all" style="font-family:ui-monospace,monospace">${esc(lic.licenseKey)}</code><p class="text-xs text-gray-400 mt-1">${lt('ex')} ${new Date(lic.expiresAt).toLocaleDateString(L()==='it'?'it-IT':'en-GB')}</p><button class="go" id="acCp" style="background:linear-gradient(120deg,#d4af37,#f5e6a8);color:#1a1405">${lt('cp')}</button><a href="https://www.aurasound.it" target="_blank" rel="noopener" class="block mt-3 text-sm font-bold text-cyan-300 text-center">${lt('dl')} ↗</a><details class="mt-3 text-xs text-gray-400"><summary class="cursor-pointer font-bold text-gray-300">${lt('how')}</summary><p class="mt-2 leading-relaxed">${lt('hw')}</p><p class="mt-2">${lt('nt')}</p></details></div>`;
+ if(lic&&lic.licenseKey)return b+`<code class="block mt-3 text-base md:text-lg font-bold tracking-wider break-all" style="font-family:ui-monospace,monospace">${esc(lic.licenseKey)}</code><p class="text-xs text-gray-400 mt-1">${lt('ex')} ${new Date(lic.expiresAt).toLocaleDateString(L()==='it'?'it-IT':'en-GB')}</p><button class="go" id="acCp" style="background:linear-gradient(120deg,#d4af37,#f5e6a8);color:#1a1405">${lt('cp')}</button><div class="am-links" role="group" aria-label="Aura Music"><a href="https://github.com/ryzn-eu/AuraEU/releases/latest/download/europee.aura.horizon.global.apk"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><strong>Android<small>Aura Music · APK</small></strong></a><a href="https://ryzn-eu.github.io/hubsoft-ios/setup.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8q3 0 3 3v14q0 3-3 3H8q-3 0-3-3V5q0-3 3-3M11 18h2"/></svg><strong>iPhone<small>Horizon Engine</small></strong></a><a href="https://pl-globalaura.com/artist/"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17V5l12-3v12M9 17a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0M21 14a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0"/></svg><strong>AuraArtist<small>Artists & labels</small></strong></a></div><a href="https://ryzn-eu.github.io/hubsoft-ios/" style="display:block;text-align:center;margin-top:12px;color:#99eadd;font-size:13px;font-weight:600">Horizon Store ↗</a><details class="mt-3 text-xs text-gray-400"><summary class="cursor-pointer font-bold text-gray-300">${lt('how')}</summary><p class="mt-2 leading-relaxed">${lt('hw')}</p><p class="mt-2">${lt('nt')}</p></details></div>`;
  return b+`<p class="text-xs text-gray-300 mt-2">${lt('de')}</p><div class="er" id="acEr"></div><button class="go" id="acGen" style="background:linear-gradient(120deg,#d4af37,#f5e6a8);color:#1a1405">${lt('cta')}</button></div>`}
 function wireLic(){const c=$('acCp'),g=$('acGen');if(c)c.onclick=async e=>{try{await navigator.clipboard.writeText(lic.licenseKey);e.target.textContent=lt('cpd')}catch(x){}};if(g)g.onclick=genLic}
 async function genLic(){if(busy||!user)return;busy=true;const b=$('acGen');if(b)b.textContent=lt('gen');
